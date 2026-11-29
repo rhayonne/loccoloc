@@ -40,11 +40,17 @@ npm run start:dev
 
 ### Environment Variables
 
+Copy `.env.example` to `.env` at the repository root and fill in real values (`.env` is git-ignored):
+
 ```env
-MONGODB_URI=mongodb://localhost:27017/loccoloc
+MONGO_ROOT_USERNAME=admin
+MONGO_ROOT_PASSWORD=change-me
+MONGO_URI=mongodb://admin:change-me@localhost:27017/loccoloc?authSource=admin
 PORT=3000
-JWT_SECRET=your-secret-key
+KEY_SECRET=change-me
 ```
+
+`docker compose up -d` reads the MongoDB credentials from `.env` and refuses to start if they are missing.
 
 ---
 

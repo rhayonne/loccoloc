@@ -3,9 +3,10 @@ services:
     image: mongodb/mongodb-community-server:latest
     container_name: mongodb
     restart: always
+    # Identifiants lus depuis le fichier .env (jamais versionné)
     environment:
-      MONGO_INITDB_ROOT_USERNAME: user
-      MONGO_INITDB_ROOT_PASSWORD: 123
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?MONGO_ROOT_USERNAME manquant dans .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD manquant dans .env}
     ports:
       - '27017:27017'
     volumes:
